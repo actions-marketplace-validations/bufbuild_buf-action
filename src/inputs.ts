@@ -25,12 +25,14 @@ export interface Inputs {
   version: string;
   checksum: string;
   token: string;
+  bot_username: string;
   domain: string;
   setup_only: boolean;
   pr_comment: boolean;
   github_actor: string;
   github_token: string;
   public_github_token: string;
+  cache: boolean;
 
   input: string;
   paths: string[];
@@ -54,6 +56,7 @@ export function getInputs(): Inputs {
   const inputs: Inputs = {
     version: core.getInput("version"),
     token: core.getInput("token") || getEnv("BUF_TOKEN"),
+    bot_username: core.getInput("bot_username"),
     checksum: core.getInput("checksum"),
     domain: core.getInput("domain"),
     setup_only: core.getBooleanInput("setup_only"),
@@ -61,6 +64,7 @@ export function getInputs(): Inputs {
     github_actor: core.getInput("github_actor"),
     github_token: core.getInput("github_token"),
     public_github_token: core.getInput("public_github_token"),
+    cache: core.getBooleanInput("cache"),
     // Inputs shared between buf steps.
     input: core.getInput("input"),
     paths: core.getMultilineInput("paths"),
